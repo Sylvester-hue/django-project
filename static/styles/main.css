@@ -1,0 +1,60 @@
+/* Container for the inbox */
+.inbox {
+    max-width: 600px;
+    margin: 20px auto;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Each message card */
+.message {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.3s ease;
+}
+
+.message:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Message header (sender + time) */
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: #555;
+}
+
+.message-header .sender {
+    font-weight: bold;
+    color: #333;
+}
+
+.message-header .time {
+    font-style: italic;
+    color: #888;
+}
+
+/* Subject line */
+.message-subject {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #222;
+}
+
+/* Message body */
+.message-body {
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: #444;
+}
+
+/* Unread messages highlight */
+.message.unread {
+    border-left: 4px solid #0078d7;
+    background: #eef6ff;
+}

@@ -1,0 +1,69 @@
+{% include 'navbar.html' %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inbox</title>
+    <link rel="stylesheet" href="{% static 'styles/main.css' %}">
+    <link rel="stylesheet" href="{% static 'styles/app.css' %}">
+    <link rel="stylesheet" href="{% static 'uikit/styles/uikit.css' %}">
+</head>
+<body style="background: url({% static 'images/pattern.jpg' %}); background-size: repeat;">
+  
+     <div class="inbox">
+        <h1 style="color: blue;">Messages</h1>
+      
+  <div class="message unread">
+<h2>Received Messages</h2>
+{% for message in received_messages %}
+  <div class="message">
+    <div class="message-header">
+      <span class="sender">From: {{ message.sender }}</span><br>
+      <span class="time">Time {{ message.created_at }}</span>
+    </div>
+    <div class="message-subject">Subject: {{ message.subject }}</div>
+    <div class="message-body">{{ message.body }}</div>
+    <div class="message-actions">received {{ message.created_at|timesince }} ago</div>
+    <div class="message-actions">status: {{ message.is_read|yesno:"Read,Unread" }}</div>
+  </div>
+      {% if message.pk and profile.user == request.user %}
+        <a href="{% url 'delete_message' pk=message.pk %}">Delete</a>
+    {% endif %}
+{% if profile.pk %}
+    <a href="{% url 'send-message' pk=profile.pk %}">Send Message</a>
+{% endif %}
+</div>
+   {% empty %}
+  <p>No received messages.</p>
+{% endfor %}
+
+<div class="message unread">
+<h2>Sent Messages</h2>
+{% for message in sent_messages %}
+  <div class="message">
+    <div class="message-header">
+      <span class="recipient">To: {{ message.recipient }}</span><br>
+      <span class="time">Time {{ message.created_at }}</span>
+    </div>
+    <div class="message-subject">Subject: {{ message.subject }}</div>
+    <div class="message-body">{{ message.body }}</div>
+    <div class="message-actions">sent {{ message.created_at|timesince }} ago</div>
+    <div class="message-actions">status: {{ message.is_read|yesno:"Read,Unread" }}</div>
+  </div>
+      {% if message.pk %}
+        <a href="{% url 'delete_message' pk=message.pk %}">Delete</a>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>No sent messages.</p>
+{% endfor %}
+  </div>
+</body>
+
+
+
+
+</html>
+  

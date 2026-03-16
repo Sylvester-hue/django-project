@@ -1,0 +1,25 @@
+{% extends 'main.html' %}
+{% block content %}
+    <main class="formPage my-xl">
+        <div class="content-box">
+            <div class="formWrapper">
+    <h1>Send Message</h1>
+    <p>Send a message to {{ recipient.name }}</p>
+    <form method="post">
+        {% csrf_token %}
+
+        
+        <div class="form__field">
+        <label for="formInput#text"> {{ field.label }}</label>
+        <p>Subject:</p>
+        {{ form.subject }}
+        <p>Message:</p>
+        {{ form.body }}
+        <input class="btn btn--sub btn--lg  my-md" type="submit" value="Send Message" />
+        </div>
+    </form>
+</div>
+</div>
+</main>
+
+{% endblock content %}

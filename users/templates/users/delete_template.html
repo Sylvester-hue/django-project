@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+{% block content %}
+    <h2>Delete Skill</h2>
+    <p>Are you sure you want to delete the skill "{{ skill.name }}"?</p>
+    <form action="" method="POST">
+        {% csrf_token %}
+        <button><a href="{% url 'account' %}"> Cancel 
+        </a></button>
+        <input type="submit" value="Confirm Delete"/>
+    </form>
+    {% endblock %}
